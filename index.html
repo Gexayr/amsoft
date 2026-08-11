@@ -483,8 +483,9 @@
     const emailInput = document.getElementById('email');
     const email = emailInput.value;
 
-    // IMPORTANT: Replace with the actual URL of your Go backend
-    const goBackendUrl = 'https://amsoft.am/submit-contact';
+    // Relative URL so the request always stays on the same origin the page was loaded from
+    // (avoids CORS failures when the site is reached via www.amsoft.am vs amsoft.am)
+    const goBackendUrl = '/submit-contact';
 
     try {
       const response = await fetch(goBackendUrl, {
