@@ -402,7 +402,7 @@ HOME = {
     "contact_dt": "Contact", "form_word": "request form",
     "s_services": ("Services", "IT services we deliver", "From a single automation to a complete platform: one team for design, development, AI, infrastructure and support."),
     "s_why": ("Why Amsoft", "Senior quality at a smarter price", "Why companies outsource software development to Amsoft."),
-    "s_cases": ("Case studies", "Real projects we built", "Production work from our team. Client names are omitted under NDA."),
+    "s_cases": ("Case studies", "Real projects we built", "Production systems our team has designed and built."),
     "s_ind": ("Experience", "Industries we work with", "Real production experience across demanding domains."),
     "s_proc": ("How we work", "From idea to launch, transparently", ""),
     "s_price": ("Pricing", "Flexible engagement models", "Rates from $25/hour. Every estimate is free and itemised. Choose the model that fits your budget and stage."),
