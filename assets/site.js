@@ -12,12 +12,12 @@
         .then(function (r) {
           if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.statusText); });
           form.reset();
-          msg.textContent = 'Thank you! We received your request and will reply within 24 hours.';
+          msg.textContent = form.dataset.ok;
           msg.className = 'msg ok';
           if (window.ym) ym(103233553, 'reachGoal', 'contact_submit');
         })
         .catch(function () {
-          msg.innerHTML = 'Sorry, something went wrong. Please e-mail us at <a href="mailto:info@amsoft.am">info@amsoft.am</a>.';
+          msg.innerHTML = form.dataset.err + ' <a href="mailto:info@amsoft.am">info@amsoft.am</a>.';
           msg.className = 'msg err';
         })
         .then(function () { btn.disabled = false; });
