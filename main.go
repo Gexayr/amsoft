@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -27,12 +28,19 @@ func handleSubmit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	r.Body = http.MaxBytesReader(w, r.Body, 64<<10)
 	if err := r.ParseForm(); err != nil {
 		http.Error(w, "Failed to parse form data", http.StatusBadRequest)
 		return
 	}
 
-	userEmail := r.FormValue("email")
+	// Honeypot field: hidden from humans, bots fill it. Pretend success and drop it.
+	if r.FormValue("website") != "" {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
+
+	userEmail := strings.TrimSpace(r.FormValue("email"))
 	if userEmail == "" {
 		http.Error(w, "Email is required", http.StatusBadRequest)
 		return
@@ -48,6 +56,19 @@ func handleSubmit(w http.ResponseWriter, r *http.Request) {
 	}
 
 	text := fmt.Sprintf("New contact form submission from Amsoft website\n\nEmail: %s", userEmail)
+	for _, f := range []struct{ label, key string }{
+		{"Name", "name"}, {"Company", "company"}, {"Service", "service"}, {"Message", "message"},
+	} {
+		if v := strings.TrimSpace(r.FormValue(f.key)); v != "" {
+			text += fmt.Sprintf("\n%s: %s", f.label, v)
+		}
+	}
+	if ref := r.Referer(); ref != "" {
+		text += "\nPage: " + ref
+	}
+	if len(text) > 4000 { // Telegram message limit is 4096 chars
+		text = text[:4000] + "..."
+	}
 
 	payload, err := json.Marshal(map[string]string{
 		"chat_id": chatID,

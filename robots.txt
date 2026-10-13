@@ -37,4 +37,24 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# LLM-friendly site summary: https://amsoft.am/llms.txt
 Sitemap: https://amsoft.am/sitemap.xml
