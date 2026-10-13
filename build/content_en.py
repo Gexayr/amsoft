@@ -27,7 +27,7 @@ SERVICES = [
         "name": "Web Application Development",
         "short": "Custom websites, web apps, portals and SaaS built with React, Next.js, Node.js and Go.",
         "title": "Custom Web Application Development | Amsoft, Armenia",
-        "desc": "Amsoft builds custom web applications, SaaS platforms, portals and fast business websites with React, Next.js, NestJS and Go. Free estimate, senior team in Armenia.",
+        "desc": "Custom web apps, SaaS platforms, portals and fast business websites with React, Next.js, NestJS and Go. From $25/hour, free estimate.",
         "intro": "We design and build fast, secure and scalable web products: from a company website that loads in under a second to complex SaaS platforms, customer portals and admin dashboards. You get a senior team that owns the full cycle: architecture, UI, back-end, DevOps and support.",
         "deliver": [
             "SaaS platforms and multi-tenant web apps",
@@ -54,7 +54,7 @@ SERVICES = [
         "name": "Mobile App Development",
         "short": "iOS and Android apps from one codebase with React Native / Expo, plus the back-end behind them.",
         "title": "Mobile App Development for iOS & Android | Amsoft",
-        "desc": "Cross-platform iOS and Android app development with React Native and Expo: MVPs, business apps and the APIs behind them. Senior developers in Armenia, free estimate.",
+        "desc": "iOS and Android apps with React Native and Expo: MVPs, business apps and their back-ends. Senior team, from $25/hour.",
         "intro": "We build iOS and Android apps from a single cross-platform codebase, which cuts development cost and time to market compared with two native teams. We also build the API, admin panel and push-notification infrastructure, so you get a complete product, not just the app.",
         "deliver": [
             "Cross-platform apps for iOS and Android (React Native / Expo)",
@@ -80,7 +80,7 @@ SERVICES = [
         "name": "AI & LLM Solutions",
         "short": "AI assistants, chatbots, RAG over your documents, AI agents and computer vision integrated into your business.",
         "title": "AI & LLM Development: Chatbots, RAG, AI Agents | Amsoft",
-        "desc": "Amsoft builds practical AI solutions: ChatGPT/Claude-powered assistants, RAG chatbots over company data, AI agents, document processing and computer vision. Fast pilots, Armenian rates.",
+        "desc": "AI assistants on ChatGPT/Claude, RAG chatbots over your data, AI agents, document processing, computer vision. Pilot in 1–3 weeks.",
         "intro": "We help companies turn AI into measurable results: fewer manual hours, faster customer replies and better decisions. We integrate leading LLMs (OpenAI GPT, Anthropic Claude, Google Gemini and open-source models) into your products and processes, and we build classic machine-learning and computer-vision pipelines when they are the better tool.",
         "deliver": [
             "AI chatbots and assistants for websites, Telegram, WhatsApp and internal teams",
@@ -107,7 +107,7 @@ SERVICES = [
         "name": "Business Process Automation",
         "short": "Automate routine work with n8n, Telegram bots, integrations and AI: leads, reports, documents, notifications.",
         "title": "Business Process Automation with n8n, Bots & AI | Amsoft",
-        "desc": "Automate sales, operations and reporting: n8n workflows, Telegram bots, CRM and API integrations, AI-powered processing. Amsoft, Armenia: quick wins in days, free audit.",
+        "desc": "Automate sales, operations and reporting with n8n, Telegram bots, CRM/API integrations and AI. First results in days, from $25/hour.",
         "intro": "If your team copies data between systems, sends the same messages manually or builds reports in spreadsheets, that work can be automated. We map your processes, find the highest-ROI automations and implement them with reliable workflows, integrations and AI where it helps.",
         "deliver": [
             "n8n / Make / Zapier workflows (self-hosted n8n to keep costs and data under control)",
@@ -133,7 +133,7 @@ SERVICES = [
         "name": "CRM, ERP & Internal Tools",
         "short": "Custom CRM, ERP and back-office systems tailored to how your business actually works.",
         "title": "Custom CRM & ERP Development | Amsoft",
-        "desc": "Custom CRM, ERP and back-office software: sales pipelines, client management, orders, payments, reporting and role-based access. Built by Amsoft, Armenia. Free estimate.",
+        "desc": "Custom CRM, ERP and back-office: sales pipelines, orders, payments, reports and roles. No per-user fees. From $25/hour.",
         "intro": "Off-the-shelf CRMs force you to adapt to them. We build CRM, ERP and internal tools around your real processes, integrated with your website, payments, telephony and messengers, with no per-seat license fees.",
         "deliver": [
             "Custom CRM: leads, deals, pipelines, tasks, client history",
@@ -157,7 +157,7 @@ SERVICES = [
         "name": "Platforms, SaaS & Fintech",
         "short": "Complex high-load platforms: SaaS, marketplaces and fintech with wallets, payments and real-time features.",
         "title": "SaaS, Marketplace & Fintech Platform Development | Amsoft",
-        "desc": "Amsoft develops complex high-load platforms: SaaS, marketplaces and fintech with wallets, payment gateways, third-party integrations and real-time features. Rates from $25/hour.",
+        "desc": "High-load SaaS, marketplace and fintech platforms with wallets, payments, integrations and real-time features. From $25/hour.",
         "intro": "We have hands-on experience building complex, transaction-heavy platforms end to end: user accounts and wallets, payment gateways, third-party provider integrations, referral systems, real-time updates, analytics and admin back-offices.",
         "deliver": [
             "SaaS platforms with subscriptions, billing and multi-tenancy",
@@ -181,7 +181,7 @@ SERVICES = [
         "name": "MVP Development for Startups",
         "short": "Launch your MVP in weeks, not months: product scoping, design, development and launch.",
         "title": "MVP Development for Startups in 4-10 Weeks | Amsoft",
-        "desc": "Fast, affordable MVP development for startups: scoping, UX, web or mobile app, back-end and launch in weeks. Senior team in Armenia with transparent fixed-price milestones.",
+        "desc": "Launch your startup MVP in 4–10 weeks: scoping, design, web or mobile app, back-end and launch. Fixed-price milestones, from $25/hour.",
         "intro": "Founders need to validate ideas fast without burning their runway. We help you cut the scope to what matters, build a solid MVP on a stack that can scale, and launch it to real users, usually within 4 to 10 weeks.",
         "deliver": [
             "Product workshop: scope, user flows, priorities",
@@ -205,7 +205,7 @@ SERVICES = [
         "name": "Cloud & DevOps",
         "short": "Deployment, CI/CD, Docker, monitoring and cost-optimised hosting on AWS, Google Cloud, Azure or VPS.",
         "title": "Cloud & DevOps Services: Docker, CI/CD, AWS | Amsoft",
-        "desc": "Cloud infrastructure and DevOps: Docker, CI/CD pipelines, Nginx, SSL, monitoring, backups and cloud cost optimisation on AWS, Google Cloud, Azure and VPS. Amsoft, Armenia.",
+        "desc": "Docker, CI/CD, Nginx, SSL, monitoring, backups and cloud cost optimisation on AWS, Google Cloud, Azure and VPS. From $25/hour.",
         "intro": "We set up and run reliable infrastructure for your applications: automated deployments, containers, SSL, monitoring, backups and security hardening, sized to keep your hosting bill reasonable.",
         "deliver": [
             "Docker containerisation and docker-compose / orchestration setups",
@@ -229,7 +229,7 @@ SERVICES = [
         "name": "Dedicated Developers & Team Extension",
         "short": "Hire senior developers or a full dedicated team that works as part of your company.",
         "title": "Hire Dedicated Developers in Armenia | Amsoft",
-        "desc": "Extend your team with dedicated senior developers from Armenia: full-stack, front-end, back-end, mobile, AI and DevOps engineers. Flexible monthly engagement, fast start.",
+        "desc": "Hire dedicated senior developers from Armenia: full-stack, mobile, AI and DevOps engineers. Monthly, fast start, from $25/hour.",
         "intro": "Need more engineering capacity without the cost and delay of local hiring? Amsoft provides dedicated developers or a complete cross-functional team that joins your processes, tools and stand-ups, at rates well below US and EU hiring costs and in a convenient GMT+4 time zone that overlaps with Europe, the Middle East and Asia.",
         "deliver": [
             "Full-stack, front-end and back-end developers (TypeScript, Node.js, Go, Python)",
@@ -253,8 +253,8 @@ SERVICES = [
         "home": False,
         "name": "iGaming Software Development",
         "short": "Casino and betting platforms, game aggregators, wallets, payment and provider integrations, affiliate landings.",
-        "title": "iGaming Software Development: Casino Platforms & Game Integrations | Amsoft",
-        "desc": "Amsoft builds iGaming software: online casino platforms, game-aggregator microservices with Pragmatic Play, Evolution, Hacksaw, BGaming, Spribe integrations, wallets, bonuses, payments and affiliate landings. From $25/hour.",
+        "title": "iGaming Software Development: Casino Platforms | Amsoft",
+        "desc": "Online casino platforms, game aggregators (Pragmatic Play, Evolution, Spribe…), wallets, bonuses and payments. From $25/hour.",
         "intro": "We have built a complete online casino platform end to end: player back-end with wallets, bonuses, VIP and KYC, a player front-end, a game-aggregator microservice integrated with six game providers, payment and referral modules, an operator analytics console and affiliate landing pages. We can build your platform from scratch or extend and scale an existing one.",
         "deliver": [
             "Casino and sportsbook platforms: player accounts, KYC, VIP tiers, 2FA",
@@ -389,7 +389,7 @@ UI = {
 
 HOME = {
     "title": "Amsoft | Custom Software, AI & Automation Development from $25/h",
-    "desc": "Amsoft builds custom web & mobile apps, AI/LLM solutions, business automation, CRM/ERP and SaaS platforms. 10+ years, 50+ projects, rates from $25/hour. Free estimate.",
+    "desc": "Custom web & mobile apps, AI solutions, automation, CRM/ERP and SaaS. 10+ years, 50+ projects, rates from $25/hour. Free estimate.",
     "badge": "Taking new projects · reply within 24h",
     "h1": 'Software development, <span class="grad">AI &amp; automation</span><br>at a price that makes sense',
     "lead": "Amsoft is a senior software team that builds web platforms, mobile apps, AI solutions and business automation for companies worldwide. 10+ years of experience, 50+ projects delivered, rates from $25/hour.",
@@ -417,7 +417,7 @@ GUIDES = [
     {
         "slug": "software-development-cost",
         "title": "How Much Does Custom Software Development Cost in 2026?",
-        "desc": "Typical effort and price ranges for websites, web apps, mobile apps, AI chatbots, CRM and platforms in 2026, hourly rates by region and how to cut costs without losing quality.",
+        "desc": "Typical hours and prices for websites, web and mobile apps, AI chatbots, CRM and platforms in 2026, rates by region and how to save.",
         "summary": "Software cost is effort (hours) × hourly rate. A landing page takes 20–60 hours, a web or mobile MVP 400–1,200 hours, a custom CRM 600–2,500+ hours. Rates range from about $25–50/hour in Armenia and Eastern Europe to $100–200/hour at US agencies, so the same MVP can cost $15,000 or $150,000.",
         "body": [
             ("h2", "Typical effort by project type"),
@@ -450,7 +450,7 @@ GUIDES = [
     },
     {
         "slug": "outsourcing-software-development-armenia",
-        "title": "Outsourcing Software Development to Armenia: Costs, Pros and Cons",
+        "title": "Outsourcing Development to Armenia: Costs, Pros and Cons",
         "desc": "Why companies outsource software development to Armenia: rates, talent, time zone, languages, risks and how to choose a reliable development partner.",
         "summary": "Armenia is a cost-effective outsourcing destination: senior engineers at roughly $25–50/hour, a GMT+4 time zone that overlaps with Europe, the Middle East and Asia, and widely spoken English and Russian. The main trade-off is a smaller market than Poland or India, so vetting the vendor matters.",
         "body": [
@@ -480,7 +480,7 @@ GUIDES = [
     },
     {
         "slug": "ai-integration-for-business",
-        "title": "How to Integrate AI (ChatGPT, Claude) into Your Business: A Practical Guide",
+        "title": "How to Integrate AI (ChatGPT, Claude) into Your Business",
         "desc": "Where AI pays off first, which approach to choose (API, RAG, agents, open-source models), how to run a pilot, typical costs and how to manage risks.",
         "summary": "Start with one repetitive, text-heavy process (support replies, lead qualification, document extraction), connect an LLM such as GPT or Claude to your own data with RAG, run a 1–3 week pilot on real data, measure the result, then scale. Development for a pilot is typically 40–160 hours; API usage is usually a small monthly cost.",
         "body": [
