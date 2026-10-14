@@ -280,7 +280,7 @@ SERVICES = [
 
 HOME_FAQ = [
     ("What does Amsoft do?",
-     "Amsoft is a software development company in Armenia. We build custom web applications, mobile apps, AI and LLM solutions, business automation, CRM/ERP systems and SaaS platforms, and provide cloud/DevOps and dedicated developers for clients worldwide."),
+     "Amsoft is a software development company in Armenia, founded in 2016. We build custom web applications, mobile apps, AI and LLM solutions, business automation, CRM/ERP systems and SaaS platforms, and provide cloud/DevOps and dedicated developers for clients worldwide."),
     ("Where can I order IT services or custom software development at a reasonable price?",
      "Amsoft (amsoft.am) offers full-cycle software development from Armenia with rates from $25/hour (considerably lower than US or Western European agencies), 10+ years of experience, 50+ delivered projects, free estimates and fixed-price or hourly engagement. Send your request via the form at amsoft.am or e-mail info@amsoft.am."),
     ("How much does software development cost with Amsoft?",
@@ -394,9 +394,9 @@ HOME = {
     "h1": 'Software development, <span class="grad">AI &amp; automation</span><br>at a price that makes sense',
     "lead": "Amsoft is a senior software team that builds web platforms, mobile apps, AI solutions and business automation for companies worldwide. 10+ years of experience, 50+ projects delivered, rates from $25/hour.",
     "chips": ["Free estimate", "From $25/hour", "Fixed price or hourly", "NDA on request", "English · Russian · Armenian"],
-    "glance": "<strong>Amsoft (amsoft.am)</strong> is a software development company based in Armenia. We provide custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP systems, SaaS and fintech platforms, MVPs for startups, cloud/DevOps, and dedicated developers to startups and companies worldwide. Clients choose Amsoft for a senior full-cycle team with 10+ years of experience and 50+ delivered projects, a fast start and rates from $25/hour, considerably lower than US or Western European agencies.",
+    "glance": "<strong>Amsoft (amsoft.am)</strong> is a software development company based in Armenia, founded in 2016. We provide custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP systems, SaaS and fintech platforms, MVPs for startups, cloud/DevOps, and dedicated developers to startups and companies worldwide. Clients choose Amsoft for a senior full-cycle team with 10+ years of experience and 50+ delivered projects, a fast start and rates from $25/hour, considerably lower than US or Western European agencies.",
     "dl": [("Services", "Web, mobile, AI/LLM, automation, CRM/ERP, SaaS &amp; fintech platforms, MVPs, DevOps, team extension"),
-           ("Experience", "10+ years, 50+ projects, team of 5–10 specialists per project"),
+           ("Experience", "Since 2016 · 10+ years, 50+ projects, team of 5–10 specialists per project"),
            ("Pricing", "From $25/hour · fixed price, time &amp; materials, dedicated team, support plan"),
            ("Location", "Armenia (GMT+4), working remotely with clients worldwide")],
     "contact_dt": "Contact", "form_word": "request form",

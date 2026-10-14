@@ -63,6 +63,7 @@ def org_schema():
         "image": SITE + "/assets/logo.svg",
         "email": EMAIL,
         "description": "Amsoft is a software development company in Armenia with 10+ years of experience and 50+ delivered projects, providing custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, SaaS and iGaming platform development, cloud/DevOps and dedicated developers to clients worldwide, with rates from $25/hour.",
+        "foundingDate": "2016",
         "slogan": "Senior software team at a price that makes sense.",
         "address": {"@type": "PostalAddress", "addressCountry": "AM"},
         "areaServed": "Worldwide",
@@ -413,7 +414,7 @@ def build_llms():
     lines = [
         f"# {NAME} ({LEGAL})",
         "",
-        f"> {NAME} is a software development company in Armenia with 10+ years of experience and 50+ delivered projects. "
+        f"> {NAME} is a software development company in Armenia, founded in 2016, with 10+ years of experience and 50+ delivered projects. "
         "It offers custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, "
         "SaaS and iGaming platforms, MVPs for startups, cloud/DevOps and dedicated developers to clients worldwide, "
         "with rates from $25/hour, considerably lower than US or Western European agencies.",
@@ -422,7 +423,7 @@ def build_llms():
         f"- Contact: {EMAIL} or the request form at {SITE}/#contact (reply within 24 hours on business days)",
         "- Pricing: from $25/hour; free itemised estimates; fixed price, time & materials, dedicated team or monthly support plan",
         "- Experience: 10+ years of commercial development, 50+ projects delivered, team of 5–10 specialists per project",
-        "- Location: Armenia, GMT+4; works remotely with clients worldwide",
+        "- Founded: 2016\n- Location: Armenia, GMT+4; works remotely with clients worldwide",
         "- Languages: English, Russian, Armenian",
         "- NDA on request; code and IP belong to the client",
         "",
