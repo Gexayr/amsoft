@@ -1,60 +1,79 @@
 User-agent: *
 Allow: /
+Disallow: /submit-contact
 
 User-agent: GPTBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /submit-contact
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /submit-contact
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /submit-contact
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Claude-User
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /submit-contact
 
 User-agent: CCBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Bingbot
 Allow: /
+Disallow: /submit-contact
 
 
 User-agent: Applebot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /submit-contact
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /submit-contact
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: Googlebot
 Allow: /
+Disallow: /submit-contact
 
 User-agent: YandexBot
 Allow: /
+Disallow: /submit-contact
 
 # LLM-friendly site summary: https://amsoft.am/llms.txt
 Sitemap: https://amsoft.am/sitemap.xml
