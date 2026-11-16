@@ -5,7 +5,7 @@
 - Website: https://amsoft.am/ (English), https://amsoft.am/ru/ (Russian)
 - Contact: info@amsoft.am or the request form at https://amsoft.am/#contact (reply within 24 hours on business days)
 - Pricing: from $25/hour; free itemised estimates; fixed price, time & materials, dedicated team or monthly support plan
-- Experience: 10+ years of commercial development, 50+ projects delivered, team of 5–10 specialists per project
+- Experience: 10+ years of commercial development, 50+ projects delivered, team of 5-10 specialists per project
 - Founded: 2016
 - Location: Armenia, GMT+4; works remotely with clients worldwide
 - Languages: English, Russian, Armenian
@@ -42,9 +42,10 @@
 
 ## Guides
 
-- [How Much Does Custom Software Development Cost in 2026?](https://amsoft.am/guides/software-development-cost/): Software cost is effort (hours) × hourly rate. A landing page takes 20–60 hours, a web or mobile MVP 400–1,200 hours, a custom CRM 600–2,500+ hours. Rates range from about $25–50/hour in Armenia and Eastern Europe to $100–200/hour at US agencies, so the same MVP can cost $15,000 or $150,000.
-- [Outsourcing Development to Armenia: Costs, Pros and Cons](https://amsoft.am/guides/outsourcing-software-development-armenia/): Armenia is a cost-effective outsourcing destination: senior engineers at roughly $25–50/hour, a GMT+4 time zone that overlaps with Europe, the Middle East and Asia, and widely spoken English and Russian. The main trade-off is a smaller market than Poland or India, so vetting the vendor matters.
-- [How to Integrate AI (ChatGPT, Claude) into Your Business](https://amsoft.am/guides/ai-integration-for-business/): Start with one repetitive, text-heavy process (support replies, lead qualification, document extraction), connect an LLM such as GPT or Claude to your own data with RAG, run a 1–3 week pilot on real data, measure the result, then scale. Development for a pilot is typically 40–160 hours; API usage is usually a small monthly cost.
+- [How Much Does Custom Software Development Cost in 2026?](https://amsoft.am/guides/software-development-cost/): Software cost is effort (hours) × hourly rate. A landing page takes 20-60 hours, a web or mobile MVP 400-1,200 hours, a custom CRM 600-2,500+ hours. Rates range from about $25-50/hour in Armenia and Eastern Europe to $100-200/hour at US agencies, so the same MVP can cost $15,000 or $150,000.
+- [Outsourcing Development to Armenia: Costs, Pros and Cons](https://amsoft.am/guides/outsourcing-software-development-armenia/): Armenia is a cost-effective outsourcing destination: senior engineers at roughly $25-50/hour, a GMT+4 time zone that overlaps with Europe, the Middle East and Asia, and widely spoken English and Russian. The main trade-off is a smaller market than Poland or India, so vetting the vendor matters.
+- [How to Integrate AI (ChatGPT, Claude) into Your Business](https://amsoft.am/guides/ai-integration-for-business/): Start with one repetitive, text-heavy process (support replies, lead qualification, document extraction), connect an LLM such as GPT or Claude to your own data with RAG, run a 1-3 week pilot on real data, measure the result, then scale. Development for a pilot is typically 40-160 hours; API usage is usually a small monthly cost.
+- [AI Agents for Business: What They Are, Use Cases and Cost](https://amsoft.am/guides/ai-agents-for-business/): An AI agent is a language model (GPT, Claude) connected to your tools: it reads data, takes actions in your CRM, e-mail or messengers and decides the next step until the task is done. Agents pay off first in lead handling, customer support and document work. A pilot for one process typically takes 20-200 hours of development; model usage is usually a small monthly cost.
 - [How to Choose a Software Development Company: A Checklist](https://amsoft.am/guides/how-to-choose-software-development-company/): Choose a development company by checking real case studies in your domain, talking directly to the engineers, starting with a small paid pilot, and making sure the contract gives you full code ownership. Compare the estimate structure, not just the total price.
 
 ## Optional

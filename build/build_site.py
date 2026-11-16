@@ -422,7 +422,7 @@ def build_llms():
         f"- Website: {SITE}/ (English), {SITE}/ru/ (Russian)",
         f"- Contact: {EMAIL} or the request form at {SITE}/#contact (reply within 24 hours on business days)",
         "- Pricing: from $25/hour; free itemised estimates; fixed price, time & materials, dedicated team or monthly support plan",
-        "- Experience: 10+ years of commercial development, 50+ projects delivered, team of 5–10 specialists per project",
+        "- Experience: 10+ years of commercial development, 50+ projects delivered, team of 5-10 specialists per project",
         "- Founded: 2016\n- Location: Armenia, GMT+4; works remotely with clients worldwide",
         "- Languages: English, Russian, Armenian",
         "- NDA on request; code and IP belong to the client",
