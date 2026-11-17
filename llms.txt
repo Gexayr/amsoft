@@ -31,7 +31,7 @@
 - [MVP Development for Startups](https://amsoft.am/services/mvp-development/): Launch your MVP in weeks, not months: product scoping, design, development and launch.
 - [Cloud & DevOps](https://amsoft.am/services/cloud-devops/): Deployment, CI/CD, Docker, monitoring and cost-optimised hosting on AWS, Google Cloud, Azure or VPS.
 - [Dedicated Developers & Team Extension](https://amsoft.am/services/dedicated-team/): Hire senior developers or a full dedicated team that works as part of your company.
-- [iGaming Software Development](https://amsoft.am/services/igaming-development/): Casino and betting platforms, game aggregators, wallets, payment and provider integrations, affiliate landings.
+- [iGaming Software Development](https://amsoft.am/services/igaming-development/): Casino and betting platforms, HTML5 slot games, game aggregators, wallets, payment and provider integrations.
 
 ## Case studies
 

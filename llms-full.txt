@@ -31,7 +31,7 @@
 - [MVP Development for Startups](https://amsoft.am/services/mvp-development/): Launch your MVP in weeks, not months: product scoping, design, development and launch.
 - [Cloud & DevOps](https://amsoft.am/services/cloud-devops/): Deployment, CI/CD, Docker, monitoring and cost-optimised hosting on AWS, Google Cloud, Azure or VPS.
 - [Dedicated Developers & Team Extension](https://amsoft.am/services/dedicated-team/): Hire senior developers or a full dedicated team that works as part of your company.
-- [iGaming Software Development](https://amsoft.am/services/igaming-development/): Casino and betting platforms, game aggregators, wallets, payment and provider integrations, affiliate landings.
+- [iGaming Software Development](https://amsoft.am/services/igaming-development/): Casino and betting platforms, HTML5 slot games, game aggregators, wallets, payment and provider integrations.
 
 ## Case studies
 
@@ -318,11 +318,13 @@ A: Armenia has a strong engineering tradition and a growing tech sector. Rates a
 
 URL: https://amsoft.am/services/igaming-development/
 
-We have built a complete online casino platform end to end: player back-end with wallets, bonuses, VIP and KYC, a player front-end, a game-aggregator microservice integrated with six game providers, payment and referral modules, an operator analytics console and affiliate landing pages. We can build your platform from scratch or extend and scale an existing one.
+We have built a complete online casino platform end to end: player back-end with wallets, bonuses, VIP and KYC, a player front-end, a game-aggregator microservice integrated with six game providers, payment and referral modules, an operator analytics console and affiliate landing pages. We also develop casino games: HTML5 slots with their own game server, configurable paytables and RTP, and seamless-wallet integration with operator platforms. We can build your platform or game from scratch or extend and scale an existing one.
 
 What we deliver:
 
 - Casino and sportsbook platforms: player accounts, KYC, VIP tiers, 2FA
+- Casino game development: HTML5 slot games in React with a Node.js game server, configurable symbols, paytables, probabilities and RTP
+- Game-server integration with operator wallets: authenticate, balance, bet, win and cancel calls, HMAC-signed, every round stored with replay
 - Multi-currency wallets and an append-only financial ledger with audit log
 - Game-aggregator microservices: seamless-wallet integrations (bet / win / rollback) with HMAC signatures and idempotency
 - Provider integrations: Pragmatic Play, Evolution, Hacksaw Gaming, BGaming, Spribe, Scorpio Play and others
@@ -331,7 +333,7 @@ What we deliver:
 - Operator back-office and analytics dashboards
 - Fast, localised landing pages for affiliate and marketing traffic
 
-Technologies: NestJS, Next.js, TypeScript, PostgreSQL, Redis, BullMQ, RabbitMQ, Socket.IO, Docker.
+Technologies: NestJS, Next.js, React, Node.js, TypeScript, PostgreSQL, Redis, BullMQ, RabbitMQ, Socket.IO, Docker.
 
 Q: Which game providers have you integrated?
 A: Pragmatic Play, Evolution, Hacksaw Gaming, BGaming, Spribe and Scorpio Play through a single game-aggregator service. New providers follow the same adapter pattern.
@@ -341,6 +343,12 @@ A: Yes: back-end, wallets, bonuses, payments, game integrations, player front-en
 
 Q: How do you keep wallet transactions safe?
 A: Balances are stored as integer minor units, every movement is written to an append-only ledger, provider callbacks are signature-verified and idempotent, and an immutable audit log records every change.
+
+Q: Do you develop casino games such as slots?
+A: Yes. We build HTML5 slot games: a React game client, a Node.js / TypeScript game server with configurable symbols, paytables, probabilities and RTP, round history and replay, and a seamless-wallet integration so the game runs inside any operator's casino. Each spin is a round with a bet and a win transaction, signed with HMAC and stored in PostgreSQL.
+
+Q: How much does an online casino or a casino game cost?
+A: As a guide: a single HTML5 slot game with its game server and operator integration is typically 150-400 hours; a full casino platform with wallets, bonuses, payments and provider integrations is 2,000+ hours. At our rates from $25/hour that is roughly $4,000-16,000 and $50,000+. We give a free itemised estimate for your scope.
 
 ## FAQ
 

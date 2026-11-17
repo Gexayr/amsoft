@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_en  # noqa: E402
 import content_ru  # noqa: E402
+import content_tr  # noqa: E402  (single Turkish landing pages)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://amsoft.am"
@@ -27,6 +28,11 @@ CSS_VER = "2"
 ORG_ID = SITE + "/#organization"
 LANGS = {"en": (content_en, ""), "ru": (content_ru, "/ru")}
 OG_LOCALE = {"en": "en_US", "ru": "ru_RU"}
+TR_PREFIX = "/tr"
+
+
+def tr_alt(rel):
+    return f'<link rel="alternate" hreflang="tr" href="{SITE}{TR_PREFIX}{rel}">\n' if rel in content_tr.PAGES else ""
 
 # --- icons (inline SVG, stroke style) ------------------------------------------------------
 ICONS = {
@@ -113,6 +119,7 @@ def head(lang, title, desc, rel, graph, og_type="website"):
     ui = c.UI
     url = SITE + prefix + rel
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}{rel}">\n' for l, (_, p) in LANGS.items())
+    alts += tr_alt(rel)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{rel}">\n'
     nav = "".join(f'<a href="{prefix}/#{a}">{e(t)}</a>' for a, t in ui["nav"])
     nav += f'<a href="{prefix}/guides/">{e(ui["guides_nav"])}</a>'
@@ -409,6 +416,112 @@ def build_guides_index(lang):
     return head(lang, title, h["s_guides"][2], rel, graph) + body + contact_section(lang) + footer(lang)
 
 
+def build_tr_page(rel, p):
+    ui = content_tr.UI
+    url = SITE + TR_PREFIX + rel
+    graph = [
+        org_schema(),
+        {"@type": "Service", "@id": url + "#service", "name": p["h1"], "serviceType": p["h1"], "description": p["desc"],
+         "url": url, "provider": {"@id": ORG_ID}, "areaServed": "Worldwide",
+         "offers": {"@type": "Offer", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 25, "priceCurrency": "USD", "unitText": "HOUR"}}},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["desc"],
+         "inLanguage": "tr", "about": {"@id": url + "#service"}, "dateModified": UPDATED},
+        crumbs_schema([(ui["home"], "/"), (p["h1"], TR_PREFIX + rel)]),
+        faq_schema(p["faq"], url),
+    ]
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{px}{rel}">\n' for l, (_, px) in LANGS.items())
+    alts += tr_alt(rel) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{rel}">\n'
+    li = lambda items: "".join(f"<li>{e(x)}</li>" for x in items)
+    return f"""<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(p["title"])}</title>
+<meta name="description" content="{e(p["desc"])}">
+<link rel="canonical" href="{url}">
+{alts}<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(NAME)}">
+<meta property="og:title" content="{e(p["title"])}">
+<meta property="og:description" content="{e(p["desc"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_VER}">
+{ld(graph)}
+</head>
+<body>
+<a class="skip" href="#main">{e(ui["skip"])}</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="Amsoft"><i>A</i>Amsoft</a>
+<nav class="nav" aria-label="Main">
+<a href="{rel}" hreflang="en" lang="en">English</a><a href="/ru{rel}" hreflang="ru" lang="ru">Русский</a>
+<a class="btn btn-p" href="#contact">{e(ui["cta"])}</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="phero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">{e(ui["home"])}</a> / iGaming</nav>
+{icon(p["icon"])}
+<h1>{e(p["h1"])}</h1>
+<p class="lead">{e(p["intro"])}</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn btn-p" href="#contact">{e(ui["cta"])}</a><a class="btn btn-g" href="mailto:{EMAIL}">{EMAIL}</a></div>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap two">
+<div class="prose">
+<h2>{e(ui["deliver"])}</h2>
+<ul class="check">{li(p["deliver"])}</ul>
+</div>
+<div class="prose">
+<h2>{e(ui["why"])}</h2>
+<ul class="check">{li(p["why"])}</ul>
+<h2>{e(ui["tech"])}</h2>
+<p class="muted">{e(p["stack"])}</p>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="head"><h2>{e(ui["faq"])}</h2></div>
+<div class="faq">{faq_html(p["faq"])}</div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+<div>
+<span class="kicker">{e(ui["contact_k"])}</span>
+<h2>{e(ui["contact_h"])}</h2>
+<p class="muted">{e(ui["contact_p"])}</p>
+<ul class="check">{li(ui["contact_checks"])}</ul>
+<p style="margin-top:20px">{e(ui["prefer_email"])} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div>
+<form id="contactForm" action="/submit-contact" method="post" data-ok="{e(ui["msg_ok"])}" data-err="{e(ui["msg_err"])}">
+<div class="row">
+<label>{e(ui["f_name"])}<input name="name" autocomplete="name" maxlength="120"></label>
+<label>{e(ui["f_email"])}<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+</div>
+<label>{e(ui["f_company"])}<input name="company" autocomplete="organization" maxlength="160"></label>
+<input type="hidden" name="service" value="{e(p["service"])}">
+<label>{e(ui["f_msg"])}<textarea name="message" maxlength="5000" placeholder="{e(ui["f_ph"])}"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="btn btn-p" type="submit">{e(ui["f_send"])}</button>
+<div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>{e(LEGAL)}: {e(ui["footer_about"])} E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/">English</a> · <a href="/ru/">Русский</a></p>
+<div class="copy">© 2026 {e(LEGAL)}. {e(ui["rights"])}</div>
+</div></footer>
+<script src="/assets/site.js?v={CSS_VER}" defer></script>
+</body>
+</html>
+"""
+
+
 def build_llms():
     c = content_en
     lines = [
@@ -480,9 +593,14 @@ def build_sitemap():
     items = []
     for rel in page_rels():
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}{rel}"/>' for l, (_, p) in LANGS.items())
+        tr = rel in content_tr.PAGES
+        if tr:
+            alts += f'<xhtml:link rel="alternate" hreflang="tr" href="{SITE}{TR_PREFIX}{rel}"/>'
         pr = "1.0" if rel == "/" else "0.8"
         for _, p in LANGS.values():
             items.append(f"  <url><loc>{SITE}{p}{rel}</loc><lastmod>{UPDATED}</lastmod><priority>{pr}</priority>{alts}</url>\n")
+        if tr:
+            items.append(f"  <url><loc>{SITE}{TR_PREFIX}{rel}</loc><lastmod>{UPDATED}</lastmod><priority>{pr}</priority>{alts}</url>\n")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(items) + "</urlset>\n")
 
@@ -505,6 +623,8 @@ if __name__ == "__main__":
             write(j("guides", g["slug"], "index.html"), build_guide(lang, g))
         write(j("guides", "index.html"), build_guides_index(lang))
         write(j("index.html"), build_home(lang))
+    for rel, p in content_tr.PAGES.items():
+        write(TR_PREFIX.lstrip("/") + rel + "index.html", build_tr_page(rel, p))
     write("llms.txt", build_llms())
     write("llms-full.txt", build_llms_full())
     write("sitemap.xml", build_sitemap())
