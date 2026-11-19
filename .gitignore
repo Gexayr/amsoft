@@ -1,5 +1,9 @@
 .env
+.env*
 .idea
 contact-mailer
 go.mod
-go.sumbuild/__pycache__/
+go.sum
+build/__pycache__/
+
+stats/
