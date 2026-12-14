@@ -12,4 +12,12 @@ services:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
       - PORT=${PORT}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-5.4-mini}
+      - CHAT_IP_SECRET=${CHAT_IP_SECRET}
+    volumes:
+      - chat-data:/data
     network_mode: host
+
+volumes:
+  chat-data:

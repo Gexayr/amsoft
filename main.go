@@ -12,6 +12,7 @@ import (
 
 func main() {
 	http.HandleFunc("/submit-contact", handleSubmit)
+	http.HandleFunc("/api/chat", newChatServer().handle)
 
 	port := os.Getenv("PORT")
 	if port == "" {

@@ -24,6 +24,7 @@ LEGAL = "Amsoft IT Solutions"
 EMAIL = "info@amsoft.am"
 UPDATED = "2026-10-13"
 CSS_VER = "2"
+CHAT_VER = "4"  # bump after editing assets/chat.js or chat.css
 
 ORG_ID = SITE + "/#organization"
 LANGS = {"en": (content_en, ""), "ru": (content_ru, "/ru")}
@@ -147,6 +148,7 @@ def head(lang, title, desc, rel, graph, og_type="website"):
 <meta property="og:locale" content="{OG_LOCALE[lang]}">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/assets/site.css?v={CSS_VER}">
+<link rel="stylesheet" href="/assets/chat.css?v={CHAT_VER}">
 {ld(graph)}
 </head>
 <body>
@@ -181,6 +183,7 @@ def footer(lang):
 <div class="copy">© 2026 {e(LEGAL)}. {e(ui["rights"])}</div>
 </div></footer>
 <script src="/assets/site.js?v={CSS_VER}" defer></script>
+<script src="/assets/chat.js?v={CHAT_VER}" defer></script>
 </body>
 </html>
 """
@@ -233,6 +236,44 @@ def guide_cards(lang):
     return "".join(
         f'<a class="card" href="{prefix}/guides/{g["slug"]}/"><h3>{e(g["title"])}</h3><p>{e(g["desc"])}</p><span class="more">{e(c.UI["read"])}</span></a>'
         for g in c.GUIDES)
+
+
+# The home pages do not state the hourly rate (owner's decision, 2026-12-14). Some of these texts are
+# shared with service pages and llms-full.txt, which keep it, so they are replaced in the home HTML only.
+HOME_PRICE = {
+    "en": [
+        (", with rates from $25/hour.", "."),
+        ('"priceRange":"From $25/hour",', ""),
+        ("from Armenia with rates from $25/hour (considerably lower than US or Western European agencies), 10+", "from Armenia at rates lower than US or Western European agencies, with 10+"),
+        ("Hourly rates start from $25. Each project is estimated individually and the estimate is free.", "It depends on the scope. Each project is estimated individually and the estimate is free and itemised."),
+        ("a fast start and rates from $25/hour, considerably lower than US or Western European agencies.", "a fast start and a free itemised estimate."),
+        ("From $25/hour · fixed price,", "Free itemised estimate · fixed price,"),
+        ("From $25/hour, considerably lower than US and Western European agencies (engineering team in Armenia), without compromising code quality.", "Lower costs than US and Western European agencies thanks to our engineering team in Armenia, without compromising code quality."),
+        ("US agencies $100-150/h · Western Europe $70-120/h · Amsoft from $25/h. Every estimate is free and itemised.", "Fixed price or hourly. Every estimate is free, itemised and made for your project."),
+        ("Fixed-price or hourly, from $25/hour", "Fixed-price or hourly"),
+    ],
+    "ru": [
+        (", with rates from $25/hour.", "."),
+        ('"priceRange":"From $25/hour",', ""),
+        ("полный цикл разработки со ставкой от $25/час (заметно ниже агентств США и Европы), 10+", "полный цикл разработки дешевле агентств США и Европы: 10+"),
+        ("Ставка от $25/час. Каждый проект оценивается индивидуально и бесплатно.", "Зависит от объёма работ. Каждый проект оцениваем индивидуально, оценка бесплатная и детализированная."),
+        ("быстрый старт и ставку от $25/час, заметно ниже агентств США и Европы.", "быстрый старт и бесплатную детализированную оценку."),
+        ("От $25/час · фикс-цена,", "Бесплатная детализированная оценка · фикс-цена,"),
+        ("От $25/час, заметно дешевле агентств США и Западной Европы (команда в Армении) без потери качества кода.", "Дешевле агентств США и Западной Европы за счёт команды в Армении, без потери качества кода."),
+        ("Агентства США $100-150/ч · Западная Европа $70-120/ч · Amsoft от $25/ч. Оценка всегда бесплатная и детализированная.", "Фиксированная цена или почасовая оплата. Бесплатная детализированная оценка под ваш проект."),
+        ("Фиксированная цена или почасово, от $25/час", "Фиксированная цена или почасовая оплата"),
+    ],
+}
+
+
+def home_without_rate(lang, page):
+    for old, new in HOME_PRICE[lang]:
+        if old not in page:
+            raise SystemExit(f"HOME_PRICE[{lang}]: text not found, update it: {old}")
+        page = page.replace(old, new)
+    if "$25" in page:
+        raise SystemExit(f"home page ({lang}) still mentions $25")
+    return page
 
 
 def build_home(lang):
@@ -452,6 +493,7 @@ def build_tr_page(rel, p):
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/assets/site.css?v={CSS_VER}">
+<link rel="stylesheet" href="/assets/chat.css?v={CHAT_VER}">
 {ld(graph)}
 </head>
 <body>
@@ -517,6 +559,7 @@ def build_tr_page(rel, p):
 <div class="copy">© 2026 {e(LEGAL)}. {e(ui["rights"])}</div>
 </div></footer>
 <script src="/assets/site.js?v={CSS_VER}" defer></script>
+<script src="/assets/chat.js?v={CHAT_VER}" defer></script>
 </body>
 </html>
 """
@@ -622,7 +665,7 @@ if __name__ == "__main__":
         for g in c.GUIDES:
             write(j("guides", g["slug"], "index.html"), build_guide(lang, g))
         write(j("guides", "index.html"), build_guides_index(lang))
-        write(j("index.html"), build_home(lang))
+        write(j("index.html"), home_without_rate(lang, build_home(lang)))
     for rel, p in content_tr.PAGES.items():
         write(TR_PREFIX.lstrip("/") + rel + "index.html", build_tr_page(rel, p))
     write("llms.txt", build_llms())
