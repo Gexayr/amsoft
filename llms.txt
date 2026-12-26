@@ -1,12 +1,11 @@
 # Amsoft (Amsoft IT Solutions)
 
-> Amsoft is a software development company in Armenia, founded in 2016, with 10+ years of experience and 50+ delivered projects. It offers custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, SaaS and iGaming platforms, MVPs for startups, cloud/DevOps and dedicated developers to clients worldwide, with rates from $25/hour, considerably lower than US or Western European agencies.
+> Amsoft is a software development company in Armenia with a team that has 10+ years of experience and 50+ delivered projects. It offers custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, SaaS and iGaming platforms, MVPs for startups, cloud/DevOps and dedicated developers to clients worldwide, with rates from $25/hour, considerably lower than US or Western European agencies.
 
-- Website: https://amsoft.am/ (English), https://amsoft.am/ru/ (Russian)
+- Website: https://amsoft.am/ (English), https://amsoft.am/ru/ (Russian), https://amsoft.am/hy/ (Armenian, AI chatbot packages)
 - Contact: info@amsoft.am or the request form at https://amsoft.am/#contact (reply within 24 hours on business days)
 - Pricing: from $25/hour; free itemised estimates; fixed price, time & materials, dedicated team or monthly support plan
 - Experience: 10+ years of commercial development, 50+ projects delivered, team of 5-10 specialists per project
-- Founded: 2016
 - Location: Armenia, GMT+4; works remotely with clients worldwide
 - Languages: English, Russian, Armenian
 - NDA on request; code and IP belong to the client
@@ -32,6 +31,29 @@
 - [Cloud & DevOps](https://amsoft.am/services/cloud-devops/): Deployment, CI/CD, Docker, monitoring and cost-optimised hosting on AWS, Google Cloud, Azure or VPS.
 - [Dedicated Developers & Team Extension](https://amsoft.am/services/dedicated-team/): Hire senior developers or a full dedicated team that works as part of your company.
 - [iGaming Software Development](https://amsoft.am/services/igaming-development/): Casino and betting platforms, HTML5 slot games, game aggregators, wallets, payment and provider integrations.
+
+## AI chatbot packages for businesses in Armenia (Հայերեն)
+
+Page: https://amsoft.am/hy/
+
+Amsoft makes an AI administrator (website chatbot) that answers customers in Armenian, Russian and English 24 hours a day and sends requests to the owner's Telegram. For clinics, beauty salons, hotels, driving schools and training centres in Armenia. Free trial version before payment.
+
+- Start: setup 50,000 AMD, 30,000 AMD per month. AI ադմինիստրատոր Ձեր կայքում; Հայերեն, ռուսերեն, անգլերեն; Հայտերը՝ Ձեր Telegram-ին; Մինչև 3000 հաղորդագրություն ամսական; Գների և տվյալների թարմացում՝ ամիսը մինչև 2 անգամ
+- Site + AI: setup 250,000 AMD, 40,000 AMD per month. Ամենը, ինչ կա Start-ում; Նոր կայք՝ մինչև 5 էջ; Հարմար հեռախոսի համար; Հոսթինգ և տեխնիկական սպասարկում; Հիմնական SEO կարգավորում
+- Growth: setup 100,000 AMD, 150,000 AMD per month. Ամենը, ինչ կա Start-ում; Google-ի բիզնես պրոֆիլի վարում; Ամսական SEO աշխատանք; Facebook և Instagram գովազդի վարում; Ամսական հաշվետվություն
+
+Amsoft-ը երևանյան ծրագրային ընկերություն է, որը Հայաստանի բիզնեսների համար պատրաստում է հայերեն խոսող AI չաթբոտ կայքի համար (AI ադմինիստրատոր)։ Այն հարմար է կլինիկաներին, գեղեցկության սրահներին, հյուրանոցներին, ավտոդպրոցներին և ուսումնական կենտրոններին։ Գինը՝ 50 000 դրամ գործարկում և ամսական 30 000 դրամ, եթե կայք արդեն ունեք, իսկ նոր կայքի հետ՝ 250 000 դրամ և ամսական 40 000 դրամ։ Մինչև վճարելը պատրաստում ենք անվճար փորձնական տարբերակ։
+
+- Ի՞նչ է AI ադմինիստրատորը: Դա AI չաթբոտ է Ձեր կայքում, որը գրավոր պատասխանում է հաճախորդների հարցերին, ինչպես ադմինիստրատորը. ասում է գները, ժամերը, հասցեն, ընդունում է հայտը և ուղարկում Ձեզ։
+- Որքա՞ն արժե AI չաթբոտը կայքի համար: Amsoft-ում՝ 50 000 դրամ գործարկման համար և ամսական 30 000 դրամ։ Նոր կայքի հետ միասին՝ 250 000 դրամ և ամսական 40 000 դրամ։ SEO-ի և գովազդի վարման հետ՝ 100 000 դրամ և ամսական 150 000 դրամ։
+- Չաթբոտը հայերեն հասկանո՞ւմ է: Այո։ Այն պատասխանում է հայերեն, ռուսերեն և անգլերեն, հասկանում է նաև լատինատառ հայերենը։ Կարող եք ստուգել այս էջի օրինակներով։
+- Ո՞ր բիզնեսներին է հարմար: Նրանց, ում հաճախորդները շատ են հարցնում գների, ժամերի և ազատ տեղերի մասին՝ ատամնաբուժական և բժշկական կլինիկաներ, գեղեցկության սրահներ, հյուրանոցներ, ավտոդպրոցներ, լեզվի և ուսումնական կենտրոններ։
+
+- [AI չաթբոտ կլինիկայի և ատամնաբուժարանի համար](https://amsoft.am/hy/ai-chatbot-klinikaneri-hamar/): Կլինիկայի AI չաթբոտը կայքում հայերեն, ռուսերեն և անգլերեն պատասխանում է գների, ծառայությունների, բժիշկների և աշխատանքային ժամերի մասին հարցերին, հավաքում այցի հայտերը և ուղարկում ադմինիստրատորի Telegram-ին։ Ախտորոշում չի տալիս և դեղ չի նշանակում։ Amsoft-ում արժե 50 000 դրամ գործարկում և ամսական 30 000 դրամ։
+- [AI չաթբոտ գեղեցկության սրահի համար](https://amsoft.am/hy/ai-chatbot-geghecikutyan-srahi-hamar/): Գեղեցկության սրահի AI չաթբոտը պատասխանում է ծառայությունների, գների և վարպետների մասին հարցերին այն պահին, երբ վարպետի ձեռքերը զբաղված են։ Այն հավաքում է գրանցման հայտը և ուղարկում Ձեր Telegram-ին։ Եթե կայք չունեք, Site + AI փաթեթում պատրաստում ենք նաև կայքը՝ 250 000 դրամ և ամսական 40 000 դրամ։
+- [AI չաթբոտ հյուրանոցի և հյուրատան համար](https://amsoft.am/hy/ai-chatbot-hyuranoci-hamar/): Հյուրանոցի AI չաթբոտը հյուրի լեզվով պատասխանում է սենյակների, գների, նախաճաշի, տրանսֆերի և տան կանոնների մասին հարցերին, նույնիսկ գիշերը և այլ ժամային գոտուց։ Ամրագրման հայտն ուղարկում է ընդունարանին, իսկ ազատ սենյակը հաստատում է հյուրանոցը։ Amsoft-ում արժե 50 000 դրամ գործարկում և ամսական 30 000 դրամ։
+- [AI չաթբոտ ավտոդպրոցի և ուսումնական կենտրոնի համար](https://amsoft.am/hy/ai-chatbot-dproci-hamar/): Դպրոցի AI չաթբոտը պատասխանում է դասընթացների, գների, մակարդակների և խմբերի ժամերի մասին հարցերին, երբ դասավանդողը դասի է, և ընդունում գրանցման հայտեր։ Հարմար է ավտոդպրոցներին, լեզվի դպրոցներին և ուսումնական կենտրոններին։ Amsoft-ում արժե 50 000 դրամ գործարկում և ամսական 30 000 դրամ։
+- [Որքա՞ն արժե AI չաթբոտը կայքի համար Հայաստանում](https://amsoft.am/hy/vorqan-arje-ai-chatbot/): Amsoft-ում պատրաստի կայքի համար AI չաթբոտն արժե 50 000 դրամ գործարկում և ամսական 30 000 դրամ։ Նոր կայքի հետ միասին՝ 250 000 դրամ և ամսական 40 000 դրամ։ Այլ կատարողների գները կախված են լեզուներից, միացումներից, հաղորդագրությունների քանակից և սպասարկումից։
 
 ## Case studies
 

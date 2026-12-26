@@ -1,5 +1,5 @@
 ## Business overview
-Amsoft is a software development company based in Armenia, founded in 2016, serving companies worldwide. Its published services include custom software, mobile and web development, AI, automation, cloud/DevOps, and engineering team extension. The company says it has delivered more than 50 projects. [Amsoft](https://amsoft.am/)
+Amsoft is a software development company based in Armenia, serving companies worldwide. Its published services include custom software, mobile and web development, AI, automation, cloud/DevOps, and engineering team extension. The company says it has delivered more than 50 projects. [Amsoft](https://amsoft.am/)
 
 ## Services
 - **Web applications:** SaaS, customer portals, marketplaces, booking systems, admin tools, websites, APIs, and integrations. [Web development](https://amsoft.am/services/web-development/)

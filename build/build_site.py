@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_en  # noqa: E402
 import content_ru  # noqa: E402
+import content_hy  # noqa: E402  (single Armenian landing page /hy/)
 import content_tr  # noqa: E402  (single Turkish landing pages)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +24,7 @@ NAME = "Amsoft"
 LEGAL = "Amsoft IT Solutions"
 EMAIL = "info@amsoft.am"
 UPDATED = "2026-10-13"
-CSS_VER = "2"
+CSS_VER = "4"
 CHAT_VER = "4"  # bump after editing assets/chat.js or chat.css
 
 ORG_ID = SITE + "/#organization"
@@ -69,8 +70,7 @@ def org_schema():
         "logo": SITE + "/assets/logo.svg",
         "image": SITE + "/assets/logo.svg",
         "email": EMAIL,
-        "description": "Amsoft is a software development company in Armenia with 10+ years of experience and 50+ delivered projects, providing custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, SaaS and iGaming platform development, cloud/DevOps and dedicated developers to clients worldwide, with rates from $25/hour.",
-        "foundingDate": "2016",
+        "description": "Amsoft is a software development company in Armenia with a team that has 10+ years of experience and 50+ delivered projects, providing custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, SaaS and iGaming platform development, cloud/DevOps and dedicated developers to clients worldwide, with rates from $25/hour.",
         "slogan": "Senior software team at a price that makes sense.",
         "address": {"@type": "PostalAddress", "addressCountry": "AM"},
         "areaServed": "Worldwide",
@@ -126,7 +126,7 @@ def head(lang, title, desc, rel, graph, og_type="website"):
     nav += f'<a href="{prefix}/guides/">{e(ui["guides_nav"])}</a>'
     lname, lpath = ui["lang_switch"]
     other = "ru" if lang == "en" else "en"
-    nav += f'<a href="{LANGS[other][1]}{rel}" hreflang="{other}" lang="{other}">{e(lname)}</a>'
+    nav += f'<a href="{LANGS[other][1]}{rel}" hreflang="{other}" lang="{other}">{e(lname)}</a><a href="/hy/" hreflang="hy" lang="hy">Հայերեն</a>'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -176,7 +176,7 @@ def footer(lang):
 <div><a class="logo" href="{prefix}/"><i>A</i>Amsoft</a>
 <p style="margin-top:14px">{e(LEGAL)}: {e(ui["footer_about"])}</p>
 <p>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-<p><a href="{lpath}">{e(lname)}</a></p></div>
+<p><a href="{lpath}">{e(lname)}</a> · <a href="/hy/" lang="hy">Հայերեն</a></p></div>
 <div><h3>{e(ui["services"])}</h3><ul>{links}</ul></div>
 <div><h3>{e(ui["company"])}</h3><ul>{co}</ul></div>
 </div>
@@ -565,21 +565,214 @@ def build_tr_page(rel, p):
 """
 
 
+def hy_head(title, desc, url, graph):
+    p = content_hy.P
+    nav = "".join(f'<a href="/hy/#{a}">{e(t)}</a>' for a, t in p["nav"])
+    robots = "noindex,nofollow" if content_hy.DRAFT else "index,follow,max-snippet:-1,max-image-preview:large"
+    return f"""<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="{robots}">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(NAME)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="hy_AM">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_VER}">
+<style>
+.phero h1{{font-size:clamp(1.8rem,4.2vw,2.9rem);max-width:900px}}
+section{{scroll-margin-top:64px}}
+.plans{{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.plan{{display:flex;flex-direction:column}}.plan.top{{border-color:#8b5cf6}}
+.plan .tag{{align-self:flex-start}}.plan .check{{margin:18px 0 24px;flex:1}}.plan .check li{{font-size:.95rem}}
+.pr{{margin:16px 0 4px;color:var(--muted)}}.pr b{{font-size:2rem;color:var(--text);line-height:1.2}}
+.plan p.su{{font-size:.9rem}}
+.no li:before{{background:#33415f}}.no li:after{{content:"";left:4px;top:calc(.45em + 7px);width:8px;height:0;border-width:0 0 2px;transform:none}}
+.note{{max-width:860px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:.93rem}}
+@media(max-width:900px){{.plans{{grid-template-columns:1fr}}}}
+@media(max-width:480px){{.phero .btn,.plan .btn{{width:100%;text-align:center}}.hdr .btn{{display:none}}}}
+</style>
+{ld(graph)}
+</head>
+<body>
+<a class="skip" href="#main">{e(p["skip"])}</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/hy/" aria-label="Amsoft"><i>A</i>Amsoft</a>
+<nav class="nav" aria-label="Main">
+{nav}
+<a href="/" hreflang="en" lang="en">English</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a>
+<a class="btn btn-p" href="#contact">{e(p["c_k"])}</a>
+</nav>
+</div></header>
+<main id="main">
+"""
+
+
+def hy_tail():
+    p = content_hy.P
+    opts = "".join(f"<option>{e(x[0])}</option>" for x in p["plans"])
+    return f"""<section id="contact"><div class="wrap contact">
+<div>
+<span class="kicker">{e(p["c_k"])}</span>
+<h2>{e(p["c_h"])}</h2>
+<p class="muted">{e(p["c_p"])}</p>
+<p style="margin-top:20px">{e(p["mail"])} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div>
+<form id="contactForm" action="/submit-contact" method="post" data-ok="{e(p["ok"])}" data-err="{e(p["err"])}">
+<div class="row">
+<label>{e(p["f_name"])}<input name="name" autocomplete="name" maxlength="120"></label>
+<label>{e(p["f_email"])}<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+</div>
+<div class="row">
+<label>{e(p["f_company"])}<input name="company" maxlength="160"></label>
+<label>{e(p["f_plan"])}<select name="service" id="plan"><option value="">{e(p["f_any"])}</option>{opts}</select></label>
+</div>
+<label>{e(p["f_msg"])}<textarea name="message" maxlength="5000" placeholder="{e(p["f_ph"])}"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="btn btn-p" type="submit">{e(p["f_send"])}</button>
+<div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>{e(LEGAL)}: {e(p["about"])} <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/">English</a> · <a href="/ru/">Русский</a></p>
+<div class="copy">© 2026 {e(LEGAL)}. {e(p["rights"])}</div>
+</div></footer>
+<script src="/assets/site.js?v={CSS_VER}" defer></script>
+<script>document.querySelectorAll("[data-plan]").forEach(function(a){{a.addEventListener("click",function(){{document.getElementById("plan").value=a.dataset.plan}})}})</script>
+</body>
+</html>
+"""
+
+
+def hy_cards(skip=""):
+    m = content_hy.MORE
+    return "".join(f'<a class="card" href="/hy/{s["slug"]}/"><h3>{e(s["nav"])}</h3><p>{e(s["desc"].split("։")[0])}։</p><span class="more">{e(m["read"])}</span></a>'
+                   for s in content_hy.SUB if s["slug"] != skip)
+
+
+def build_hy():
+    p = content_hy.P
+    url = SITE + "/hy/"
+    num = lambda n: f"{n:,}".replace(",", "\u00a0")
+    li = lambda items: "".join(f"<li>{e(x)}</li>" for x in items)
+    graph = [org_schema(),
+             {"@type": "Service", "@id": url + "#service", "name": p["h1"], "description": p["desc"], "url": url,
+              "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Armenia"}, "availableLanguage": ["hy", "ru", "en"], "serviceType": "AI chatbot for business websites",
+              "offers": [{"@type": "Offer", "name": n, "description": w, "price": m, "priceCurrency": "AMD"} for n, w, m, *_ in p["plans"]]},
+             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "description": p["desc"],
+              "inLanguage": "hy", "about": {"@id": url + "#service"}, "dateModified": content_hy.UPDATED},
+             faq_schema(p["faq"], url)]
+    demos = "".join(f'<a class="card" href="{u}" target="_blank" rel="noopener"><h3>{e(n)}</h3><p>{e(d)}</p><span class="more">{e(p["demo_more"])}</span></a>' for n, d, u in p["demos"])
+    plans = "".join(
+        f'<div class="card plan{" top" if best else ""}">' + (f'<span class="tag">{e(p["best"])}</span>' if best else "")
+        + f'<h3>{e(n)}</h3><p>{e(w)}</p><div class="pr"><b>{num(m)}</b> {e(p["month"])}</div><p class="su">{e(p["setup"])} {num(s)} {e(p["amd"])}</p>'
+        f'<ul class="check">{li(x)}</ul><a class="btn {"btn-p" if best else "btn-g"}" href="#contact" data-plan="{e(n)}">{e(p["choose"])} {e(n)}</a></div>'
+        for n, w, m, s, best, x in p["plans"])
+    steps = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in p["how"])
+    return hy_head(p["title"], p["desc"], url, graph) + f"""<section class="phero"><div class="wrap">
+<h1>{e(p["h1"])}</h1>
+<p class="lead">{e(p["lead"])}</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn btn-p" href="#contact">{e(p["cta"])}</a><a class="btn btn-g" href="#demo">{e(p["cta2"])}</a></div>
+<div class="glance" style="margin:36px 0 0"><p><strong>{e(p["sum_h"])}.</strong> {e(p["sum"])}</p></div>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<div class="head"><h2>{e(p["demo_h"])}</h2><p>{e(p["demo_p"])}</p></div>
+<div class="grid">{demos}</div>
+</div></section>
+
+<section><div class="wrap two">
+<div><h2>{e(p["what_h"])}</h2><ul class="check">{li(p["what"])}</ul></div>
+<div><h2>{e(p["not_h"])}</h2><ul class="check no">{li(p["not"])}</ul></div>
+</div></section>
+
+<section id="prices" class="alt"><div class="wrap">
+<div class="head"><span class="kicker">{e(p["pk"])}</span><h2>{e(p["pr_h"])}</h2><p>{e(p["pr_p"])}</p></div>
+<div class="grid plans">{plans}</div>
+<p class="note">{e(p["pr_note"])}</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><h2>{e(p["how_h"])}</h2></div>
+<ol class="steps">{steps}</ol>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><h2>{e(content_hy.MORE["h"])}</h2></div>
+<div class="grid">{hy_cards()}</div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+<div class="head"><h2>{e(p["faq_h"])}</h2></div>
+<div class="faq">{faq_html(p["faq"])}</div>
+</div></section>
+
+""" + hy_tail()
+
+
+def build_hy_sub(s):
+    p, m = content_hy.P, content_hy.MORE
+    url = f"{SITE}/hy/{s['slug']}/"
+    li = lambda items: "".join(f"<li>{e(x)}</li>" for x in items)
+    graph = [org_schema(),
+             {"@type": "Service", "@id": url + "#service", "name": s["h1"], "description": s["desc"], "url": url, "provider": {"@id": ORG_ID},
+              "areaServed": {"@type": "Country", "name": "Armenia"}, "availableLanguage": ["hy", "ru", "en"], "serviceType": "AI chatbot for business websites",
+              "offers": [{"@type": "Offer", "name": n, "description": w, "price": mo, "priceCurrency": "AMD"} for n, w, mo, *_ in p["plans"]]},
+             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": s["title"], "description": s["desc"], "inLanguage": "hy",
+              "about": {"@id": url + "#service"}, "dateModified": content_hy.UPDATED},
+             crumbs_schema([("Amsoft", "/hy/"), (s["h1"], f"/hy/{s['slug']}/")]), faq_schema(s["faq"], url)]
+    out = []
+    for h, v in s["blocks"]:
+        if isinstance(v, str):
+            out += [("h2", h), ("p", v)]
+        else:
+            out += [("h2", h), ("table" if isinstance(v[0], list) else "ul", v)]
+    demo = f'<a class="btn btn-g" href="{s["demo"][1]}" target="_blank" rel="noopener">{e(s["demo"][0])}</a>' if s["demo"] else ""
+    ask = f'<h2>{e(m["ask_h"])}</h2><ul class="tags" style="justify-content:flex-start;margin-bottom:8px">{li(s["ask"])}</ul>' if s["ask"] else ""
+    return hy_head(s["title"], s["desc"], url, graph) + f"""<section class="phero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/hy/">{e(m["home"])}</a> / {e(s["nav"])}</nav>
+<h1>{e(s["h1"])}</h1>
+<div class="glance" style="margin:0 0 28px"><p><strong>{e(p["sum_h"])}.</strong> {e(s["answer"])}</p></div>
+<div class="cta" style="justify-content:flex-start"><a class="btn btn-p" href="#contact">{e(p["cta"])}</a>{demo}</div>
+</div></section>
+<section style="padding-top:8px"><div class="wrap"><div class="article prose">
+{ask}
+{render_blocks(out)}
+<p><a href="/hy/#prices">{e(m["all"])}</a></p>
+</div></div></section>
+<section class="alt"><div class="wrap">
+<div class="head"><h2>{e(m["faq"])}</h2></div>
+<div class="faq">{faq_html(s["faq"])}</div>
+</div></section>
+<section><div class="wrap"><div class="grid">{hy_cards(s["slug"])}</div></div></section>
+""" + hy_tail()
+
+
 def build_llms():
     c = content_en
     lines = [
         f"# {NAME} ({LEGAL})",
         "",
-        f"> {NAME} is a software development company in Armenia, founded in 2016, with 10+ years of experience and 50+ delivered projects. "
+        f"> {NAME} is a software development company in Armenia with a team that has 10+ years of experience and 50+ delivered projects. "
         "It offers custom web and mobile app development, AI and LLM solutions, business process automation, CRM/ERP, "
         "SaaS and iGaming platforms, MVPs for startups, cloud/DevOps and dedicated developers to clients worldwide, "
         "with rates from $25/hour, considerably lower than US or Western European agencies.",
         "",
-        f"- Website: {SITE}/ (English), {SITE}/ru/ (Russian)",
+        f"- Website: {SITE}/ (English), {SITE}/ru/ (Russian), {SITE}/hy/ (Armenian, AI chatbot packages)",
         f"- Contact: {EMAIL} or the request form at {SITE}/#contact (reply within 24 hours on business days)",
         "- Pricing: from $25/hour; free itemised estimates; fixed price, time & materials, dedicated team or monthly support plan",
         "- Experience: 10+ years of commercial development, 50+ projects delivered, team of 5-10 specialists per project",
-        "- Founded: 2016\n- Location: Armenia, GMT+4; works remotely with clients worldwide",
+        "- Location: Armenia, GMT+4; works remotely with clients worldwide",
         "- Languages: English, Russian, Armenian",
         "- NDA on request; code and IP belong to the client",
         "",
@@ -596,6 +789,13 @@ def build_llms():
         "",
     ]
     lines += [f"- [{s['name']}]({SITE}/services/{s['slug']}/): {s['short']}" for s in c.SERVICES]
+    h = content_hy.P
+    lines += ["", "## AI chatbot packages for businesses in Armenia (Հայերեն)", "",
+              f"Page: {SITE}/hy/", "",
+              "Amsoft makes an AI administrator (website chatbot) that answers customers in Armenian, Russian and English 24 hours a day and sends requests to the owner's Telegram. For clinics, beauty salons, hotels, driving schools and training centres in Armenia. Free trial version before payment.", ""]
+    lines += [f"- {n}: setup {s:,} AMD, {m:,} AMD per month. {'; '.join(x)}" for n, w, m, s, _, x in h["plans"]]
+    lines += ["", h["sum"], ""] + [f"- {q}: {a}" for q, a in h["faq"][:4]]
+    lines += [""] + [f"- [{s['h1']}]({SITE}/hy/{s['slug']}/): {s['answer']}" for s in content_hy.SUB]
     lines += ["", "## Case studies", ""]
     lines += [f"- {k['title']} ({k['industry']}): {k['text']}" for k in c.CASES]
     lines += ["", "## Guides", ""]
@@ -644,6 +844,9 @@ def build_sitemap():
             items.append(f"  <url><loc>{SITE}{p}{rel}</loc><lastmod>{UPDATED}</lastmod><priority>{pr}</priority>{alts}</url>\n")
         if tr:
             items.append(f"  <url><loc>{SITE}{TR_PREFIX}{rel}</loc><lastmod>{UPDATED}</lastmod><priority>{pr}</priority>{alts}</url>\n")
+    if not content_hy.DRAFT:
+        items.append(f"  <url><loc>{SITE}/hy/</loc><lastmod>{content_hy.UPDATED}</lastmod><priority>0.9</priority></url>\n")
+        items += [f"  <url><loc>{SITE}/hy/{s['slug']}/</loc><lastmod>{content_hy.UPDATED}</lastmod><priority>0.8</priority></url>\n" for s in content_hy.SUB]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(items) + "</urlset>\n")
 
@@ -666,6 +869,9 @@ if __name__ == "__main__":
             write(j("guides", g["slug"], "index.html"), build_guide(lang, g))
         write(j("guides", "index.html"), build_guides_index(lang))
         write(j("index.html"), home_without_rate(lang, build_home(lang)))
+    write("/hy/index.html", build_hy())
+    for s in content_hy.SUB:
+        write(f"/hy/{s['slug']}/index.html", build_hy_sub(s))
     for rel, p in content_tr.PAGES.items():
         write(TR_PREFIX.lstrip("/") + rel + "index.html", build_tr_page(rel, p))
     write("llms.txt", build_llms())

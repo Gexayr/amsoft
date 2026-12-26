@@ -22,7 +22,8 @@ p{margin:0 0 1em}
 .logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));font-style:normal;font-size:.95rem;color:#fff}
 .nav{display:flex;gap:22px;align-items:center}
 .nav a{color:var(--muted);font-size:.95rem}.nav a:hover{color:var(--text);text-decoration:none}
-@media(max-width:860px){.nav a:not(.btn){display:none}}
+.nav a:not(.btn){white-space:nowrap}
+@media(max-width:1040px){.nav a:not(.btn){display:none}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}
